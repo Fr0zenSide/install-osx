@@ -1,5 +1,6 @@
 {
    "$schema": "https://opencode.ai/config.json",
+   "model": "LMStudio/qwen/qwen3-coder-30b",
    "provider": {
      "LlamaCPP": {
        "npm": "@ai-sdk/openai-compatible",
@@ -28,33 +29,51 @@
 	  "name": "LM Studio (local)",
 	  "options": {
 	      "baseURL": "http://127.0.0.1:1234/v1",
-	      "apiKey": "sk-lm-kDXtHOi1:xuc5xMtdmINWnqpE5vUU"
+	      "apiKey": "{env:LMSTUDIO_API_KEY}"
 	  },
 	  "models": {
-	      "zai-org/glm-4.7-flash": {
-		  "name": "GLM-4.7-flash",
-		  "limit": {
-		     "context": 65536,
-		     "output": 10000
-		 }
+	      "qwen/qwen3-coder-30b": {
+		  "name": "Qwen3-Coder-30B"
 	      },
-	      "zai-org/glm-4.6v-flash": {
-		  "name": "GLM-4.6-flash",
-	     },
-	     "qwen/qwen3-coder-next": {
-		 "name": "Qwen3-coder-next"
-	     },
-	     "mistralai/devstral-small-2-2512": {
-		 "name": "Devstral-small-2-2512"
-	     }
+	      "google/gemma-4-26b-a4b-qat": {
+		  "name": "Gemma-4-26B-A4B"
+	      },
+	      "google/gemma-4-e2b": {
+		  "name": "Gemma-4-e2b"
+	      },
+	      "nvidia/nemotron-3-nano-4b": {
+		  "name": "Nemotron-3-Nano-4B"
+	      }
 	 }
      }
   },
     "mcp": {
+	"shikki-db": {
+	    "type": "local",
+	    "enabled": true,
+	    "command": ["shikki-mcp"],
+	    "environment": {
+		"SHIKKI_DB_HOST": "127.0.0.1",
+		"SHIKKI_DB_PORT": "5433",
+		"SHIKKI_DB_USER": "shikki",
+		"SHIKKI_DB_NAME": "shikki",
+		"SHIKKI_INSTANCE_ID": "default"
+	    }
+	},
+	"shikki-cli": {
+	    "type": "local",
+	    "enabled": true,
+	    "command": ["shi", "mcp-serve"]
+	},
+	"shikki-chat": {
+	    "type": "local",
+	    "enabled": false,
+	    "command": ["/Users/jeoffrey/.local/bin/shikki-chat-mcp-server"]
+	},
 	"xcode-tools": {
 	    "type": "local",
 	    "enabled": true,
-	    "command": ["xcrun", "mcpbridge"]
+	    "command": ["/Users/jeoffrey/.local/bin/shikki-xcode-tools-mcp"]
 	},
 	"sosumi": {
 	    "type": "remote",
