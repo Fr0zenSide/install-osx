@@ -169,6 +169,9 @@ ZSHRC_KITTY
     brew install stow
     cd dotfiles && stow -t ~/ . && cd ../
 
+    # Claude Code status line (context, model, cost, rate limits, subagents)
+    ./scripts/install-claude-statusline.sh
+
     
     # Install terminal tools
     brew install tmux
