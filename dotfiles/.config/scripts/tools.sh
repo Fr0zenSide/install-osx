@@ -246,18 +246,15 @@ bindkey '^[f'     _smart-forward-or-pane    # Opt+Right (Esc+f style)
 # Page scroll keeps 4 lines of context via BAT_PAGER / bat config: less -R -z-5.
 _bat_bin() { command -v bat >/dev/null 2>&1 && echo bat || echo batcat; }
 
-# batw <file>: read a file in bat; the header says how to reload.
+# batw <file>: read a file in bat, then reload it on demand.
 # Page down (Space, f, Ctrl-V) / up (b, Meta-V) keeps 4 lines of the previous page (less -z-5; the prompt line takes one).
 # Quit the viewer with q (the screen is restored, no leftover page), then: r reloads the current version of the file, q leaves.
 # It reloads only when you ask: it never re-scrolls under you.
 batw() {
-  local b k f=$1 lang=(); b=$(_bat_bin)
-  # The header carries the reload hint, so keep syntax detection from the real extension.
-  [[ -n ${f:e} ]] && $b -L | grep -qiE "[:,]${f:e}(,|$)" && lang=(-l ${f:e})
+  local b k f=$1; b=$(_bat_bin)
   while :; do
-    $b -f --paging=always --wrap=never --style=full $lang \
-       --pager "less -R -z-5 --mouse" \
-       --file-name "${f}   ·   q then r = reload" "$@"
+    $b -f --paging=always --wrap=never --style=full \
+       --pager "less -R -z-5 --mouse" "$@"
     print -nP "%S[r] reload ${f:t} · [q] quit%s "
     read -sk1 k; echo
     [[ $k == q ]] && break
