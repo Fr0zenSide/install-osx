@@ -52,3 +52,10 @@ stow -t ~/ .
 # if you want to cleaning up symbolic links stow add in home folder
 stow -D .
 ```
+
+## Linux server (nuc-dev…)
+`./scripts/install-linux-shell.sh`: zsh, tmux, bat, fzf, stow, the dotfiles, and `tools.sh`.
+
+## bat helpers (in `dotfiles/.config/scripts/tools.sh`)
+- `batw <file>`: read in bat, then `r` reloads the current version, `q` quits; it never re-scrolls under you.
+- `btail <log>`: follow a growing file in colour (`tail -F` + bat).

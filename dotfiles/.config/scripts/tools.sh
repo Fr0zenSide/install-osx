@@ -241,3 +241,25 @@ bindkey '^[[1;3D' _smart-backward-or-pane   # Opt+Left  (xterm-style)
 bindkey '^[[1;3C' _smart-forward-or-pane    # Opt+Right (xterm-style)
 bindkey '^[b'     _smart-backward-or-pane   # Opt+Left  (Esc+b style)
 bindkey '^[f'     _smart-forward-or-pane    # Opt+Right (Esc+f style)
+
+# ── bat helpers (macOS + Linux; Debian/Ubuntu ships bat as `batcat`) ──────────
+# Page scroll keeps 3 lines of context via BAT_PAGER / bat config: less -R -z-3.
+_bat_bin() { command -v bat >/dev/null 2>&1 && echo bat || echo batcat; }
+
+# batw <file>: read a file in bat, then [r] reload the current version or [q] quit.
+# Reload only when you ask: it never re-scrolls under you.
+batw() {
+  local b k; b=$(_bat_bin)
+  while :; do
+    $b -f --paging=always --wrap=never --style=full "$@"
+    read -sk1 "k?[r] reload · [q] quit "; echo
+    [[ $k == q ]] && break
+  done
+}
+
+# btail <file> [bat args]: follow a growing file (log) with bat colours.
+# -F keeps following across log rotation; language defaults to log.
+btail() {
+  local f=$1; shift
+  tail -n 200 -F "$f" | $(_bat_bin) -f --paging=never --wrap=never -l log "$@"
+}
