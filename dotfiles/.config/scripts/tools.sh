@@ -243,11 +243,11 @@ bindkey '^[b'     _smart-backward-or-pane   # Opt+Left  (Esc+b style)
 bindkey '^[f'     _smart-forward-or-pane    # Opt+Right (Esc+f style)
 
 # ── bat helpers (macOS + Linux; Debian/Ubuntu ships bat as `batcat`) ──────────
-# Page scroll keeps 3 lines of context via BAT_PAGER / bat config: less -R -z-3.
+# Page scroll keeps 4 lines of context via BAT_PAGER / bat config: less -R -z-5.
 _bat_bin() { command -v bat >/dev/null 2>&1 && echo bat || echo batcat; }
 
 # batw <file>: read a file in bat; the header says how to reload.
-# Page down (Space, f, Ctrl-V) / up (b, Meta-V) keeps 3 lines of the previous page (less -z-3).
+# Page down (Space, f, Ctrl-V) / up (b, Meta-V) keeps 4 lines of the previous page (less -z-5; the prompt line takes one).
 # Quit the viewer with q (the screen is restored, no leftover page), then: r reloads the current version of the file, q leaves.
 # It reloads only when you ask: it never re-scrolls under you.
 batw() {
@@ -256,7 +256,7 @@ batw() {
   [[ -n ${f:e} ]] && $b -L | grep -qiE "[:,]${f:e}(,|$)" && lang=(-l ${f:e})
   while :; do
     $b -f --paging=always --wrap=never --style=full $lang \
-       --pager "less -R -z-3 --mouse" \
+       --pager "less -R -z-5 --mouse" \
        --file-name "${f}   ·   q then r = reload" "$@"
     print -nP "%S[r] reload ${f:t} · [q] quit%s "
     read -sk1 k; echo
